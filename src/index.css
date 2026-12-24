@@ -1,0 +1,44 @@
+@layer theme, base, components, utilities;
+/* Без preflight: базовые стили ниже повторяют исходный журнал. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@font-face{font-family:"Golos Text";font-weight:400 600;font-display:swap;src:url(./fonts/g-c.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400 600;font-display:swap;src:url(./fonts/g-l.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700 800;font-display:swap;src:url(./fonts/s-c.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700 800;font-display:swap;src:url(./fonts/s-l.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121315);--ink:light-dark(#17181a,#f1f1ef);--mut:light-dark(#5b5e63,#a5a8ad);--line:light-dark(#dcdde0,#34363a);--soft:light-dark(#f1f1f2,#1f2124);--p1:light-dark(#1c4fc4,#2c5fd6);--p2:light-dark(#c4202b,#c92f39);--t1:light-dark(#1c4fc4,#8db0ff);--t2:light-dark(#c4202b,#ff8f94);--y:#ffc72c;--good:light-dark(#0b6b35,#63d190);--bad:light-dark(#b3161f,#ff9a9d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+@source inline("p1 p2");
+@theme inline {
+  --color-bg: var(--bg); --color-ink: var(--ink); --color-mut: var(--mut); --color-line: var(--line); --color-soft: var(--soft);
+  --color-p: var(--p); --color-tint: var(--t); --color-y: var(--y); --color-good: var(--good); --color-bad: var(--bad); --color-coal: #17181a;
+}
+@theme {
+  --spacing: 4px; --radius-lg: 8px;
+  --font-head: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+}
+
+@utility num { font-family: var(--font-head); font-weight: 800; line-height: 1.05; margin: 0; font-variant-numeric: tabular-nums; }
+/* поля по бокам с учётом выреза iPhone */
+@utility wrap { max-width: 760px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+@utility p1 { --p: var(--p1); --t: var(--t1); }
+@utility p2 { --p: var(--p2); --t: var(--t2); }
+
+@layer base {
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font-body); overflow-x: clip; padding-top: env(safe-area-inset-top); padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--bg); z-index: 6; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; min-height: 44px; touch-action: manipulation; }
+  button, nav { -webkit-user-select: none; user-select: none; }
+  input, select { height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 0 8px; width: 100%; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 800; line-height: 1.05; margin: 0; }
+  dialog::backdrop { background: #000a; }
+  :focus-visible { outline: 3px solid var(--y); outline-offset: 1px; box-shadow: 0 0 0 1px var(--ink); }
+  [hidden] { display: none !important; }
+}
